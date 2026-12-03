@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互动自测小题 · 纯前端模板</title>
+<style>
+  /* ── 使用说明 ─────────────────────────────────────────────
+     1. 这是可复用的最小骨架，不是成品；替换 QUIZ 数组里的题目即可。
+     2. 借鉴 edulab-pro 的「零打字 + 即时反馈」思路，但用助力学自己的方式实现：
+        纯 HTML/CSS/JS、零外部依赖、零费用、可离线双击打开。
+     3. 答案默认隐藏（answer 区初始 display:none），学生做完点「检查」才展开——
+        与助力学「答案后置」一致；细看解析前先自己选一遍。
+     4. 题型：choice（选择题）/ tf（判断题，选项固定为「对 / 错」）。
+     5. 只做热身自测，不替代分层习题、交回批改、费曼自测与复习闭环。
+     ──────────────────────────────────────────────────────── */
+  body { margin:0; background:#FAFAF7; color:#333; font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:24px 16px; }
+  .wrap { width:100%; max-width:640px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .hint { font-size:14px; color:#777; margin:0 0 18px; line-height:1.7; }
+  .q { background:#fff; border:1px solid #E5E5E0; border-radius:12px; padding:14px 18px; margin-bottom:12px; }
+  .qt { font-size:15px; line-height:1.6; margin-bottom:10px; }
+  .opt { display:block; padding:6px 10px; margin:4px 0; border:1px solid #DDD; border-radius:8px;
+         cursor:pointer; font-size:14px; }
+  .opt:hover { background:#F3F7FC; }
+  .opt.sel { border-color:#3A6EA5; background:#EEF3FA; }
+  .btn { font-size:14px; padding:6px 16px; border:1px solid #3A6EA5; border-radius:8px;
+         background:#3A6EA5; color:#fff; cursor:pointer; margin-top:6px; }
+  .fb { font-size:14px; margin-top:8px; line-height:1.6; display:none; }
+  .fb.right { color:#2E7D32; }
+  .fb.wrong { color:#C62828; }
+  .answer { display:none; background:#FFF8E1; border:1px solid #F0E0B0; border-radius:12px;
+            padding:14px 18px; margin-top:8px; font-size:14px; line-height:1.8; }
+  .note { font-size:12px; color:#999; margin-top:16px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>互动自测小题</h1>
+  <p class="hint">先自己选，再点每题的「检查」。答案统一在最后，做完再展开。</p>
+  <div id="quiz"></div>
+  <button class="btn" id="showAns">展开全部答案 ↓</button>
+  <div class="answer" id="answer"></div>
+  <p class="note">本模板纯前端、零依赖、可离线打开。只是热身自测，正式的分层习题、交回批改与复习闭环照旧。</p>
+</div>
+<script>
+  /* 替换下面 QUIZ 数组即可换题：
+     choice: { t:'题干', opts:['A...','B...'], a:'正确选项文本', why:'理由' }
+     tf:     { kind:'tf', t:'陈述', a:'对'|'错', why:'理由' }
+     判分用文本比对，显示与判分同一套文字，避免符号不一致。 */
+  var QUIZ = [
+    { t:'直角三角形两直角边是 3 和 4，斜边 AB 长多少？',
+      opts:['3','4','5','6'], a:'5', why:'勾股定理：AB = √(3² + 4²) = 5。' },
+    { kind:'tf', t:'直角三角形斜边上的中线等于斜边的一半。',
+      a:'对', why:'斜边中线定理：中线 = 斜边 ÷ 2。' }
+  ];
+
+  var box = document.getElementById('quiz');
+  QUIZ.forEach(function(q, i){
+    var card = document.createElement('div'); card.className = 'q';
+    var title = document.createElement('div'); title.className = 'qt';
+    title.textContent = (i+1) + '. ' + q.t; card.appendChild(title);
+
+    var options = q.kind === 'tf' ? ['对','错'] : (q.opts || []);
+    var picked = null;
+    options.forEach(function(o){
+      var lab = document.createElement('label'); lab.className = 'opt';
+      lab.textContent = o;
+      lab.onclick = function(){
+        picked = o;
+        Array.prototype.forEach.call(card.querySelectorAll('.opt'), function(e){ e.classList.remove('sel'); });
+        lab.classList.add('sel');
+      };
+      card.appendChild(lab);
+    });
+
+    var btn = document.createElement('button'); btn.className = 'btn'; btn.textContent = '检查';
+    var fb = document.createElement('div'); fb.className = 'fb';
+    btn.onclick = function(){
+      if (picked === null) { fb.className = 'fb wrong'; fb.style.display = 'block';
+        fb.textContent = '先选一个再检查～'; return; }
+      var ok = picked === q.a;
+      fb.className = 'fb ' + (ok ? 'right' : 'wrong');
+      fb.style.display = 'block';
+      fb.textContent = (ok ? '✓ 对了。' : '× 再想想。') + q.why;
+    };
+    card.appendChild(btn); card.appendChild(fb); box.appendChild(card);
+  });
+
+  var ans = document.getElementById('answer');
+  ans.innerHTML = '<b>答案</b><br>' + QUIZ.map(function(q, i){
+    return (i+1) + '. ' + q.a + '　' + q.why;
+  }).join('<br>');
+  document.getElementById('showAns').onclick = function(){
+    // 用计算样式判断可见性：初始 display:none 来自 class，inline style 为空，
+    // 直接读 ans.style.display 会导致首次点击失效（把 '' 当作非 none）。
+    var visible = getComputedStyle(ans).display !== 'none';
+    ans.style.display = visible ? 'none' : 'block';
+    this.textContent = visible ? '展开全部答案 ↓' : '收起答案 ↑';
+  };
+</script>
+</body>
+</html>
