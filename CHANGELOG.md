@@ -14,6 +14,8 @@
 - **新增 `scripts/validate.py`**：13 项结构与口径自检（文件齐全、frontmatter、唯一代码块与 12 区块、8 条硬约束锚点、三处版本号、引用完整性、索引标注），把人工发版清单变成可重复执行的检查。
 - **新增 `references/eval-checklist.md`**：U1–U8 随包可跑回归用例（仓库根 `eval-checklist.md` 保留完整版），覆盖版本第一位、纠正优先、防代劳、低年级降级、分轮与答案后置、动画零成本、双模式、缺输入闭环——针对"反本能约束随对话衰减"的公开结论。
 - **双端同源**：技能包与专家包内嵌技能逐字节一致；两 ZIP 均通过完整性与 validate.py 自检。
+- **新增独立专家包（未升版本、不发版）**：新增 `release/build_expert_zhulixue.py` 与 `release/ai-study-tutor-zhulixue-expert-v1.9.0.zip`，作为独立新专家「助力学」（专家层标识 `ai-study-tutor-zhulixue`，displayName/profession 均为「助力学」），与原有专家包并存、互不替换。原有技能包、原专家包、`build_release.py`/`build_expert.py`、命名与发布方式一字未动，两原包逐字节不变。三包并存逻辑与目录区分见 `release/三包并存与目录说明.md`。规则正文未改，哈希 `ddd664a4a98c76eb66f23698` 不变。
+- **新专家展示名对齐技能入口（承接上一条，未升版本、不发版）**：把 `build_expert_zhulixue.py` 中 displayName.zh / profession.zh 由「助力学」改为「助力学（AI 学习助教）」，与技能包 `build_release.py` 的 `display_name` 取值一致。原因：括号内容是品牌名+品类词，扫列表即可看出产品用途，符合平台「≤15 字」的展示名建议；且技能名自 v1.6.0 上线即带品类词，让新专家对齐技能可避免改动已上线技能触发重传重审。同步更新脚本内设计说明、README 口径、三包对照表与打包自检断言；英文 displayName/profession 仍为 `AI Study Tutor`，与技能 `display_name_en` 一致，未改。技能包、原专家包、原有两构建脚本、规则正文均未改，哈希 `ddd664a4a98c76eb66f23698` 不变。
 
 **未改动**：规则正文代码块、`external-resources.md` 注册表、`examples/` 全部示例。
 
