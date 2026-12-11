@@ -13,13 +13,13 @@
     两个入口的解析器不同，同一个 ZIP 无法同时满足。
 
 同源保证（重要）：
-    技能部分直接读取 release/ai-study-tutor-v1.8.1.zip 的 7 个文件，
+    技能部分直接读取 release/ai-study-tutor-v1.9.0.zip 的全部文件，
     头像直接读取 release/avatar-512.png，不另存副本、不做内容补丁。
     因此专家包与技能包永远同版本、同内容，不会出现两份口径分叉。
 
 产物：
-    release/ai-study-tutor-expert-v1.8.1.zip
-    （--flat 时：release/ai-study-tutor-expert-v1.8.1-flat.zip）
+    release/ai-study-tutor-expert-v1.9.0.zip
+    （--flat 时：release/ai-study-tutor-expert-v1.9.0-flat.zip）
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ import zipfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-VERSION = "1.8.1"
+VERSION = "1.9.0"
 NAME = "ai-study-tutor"
 AGENT_NAME = "ai-study-tutor"
 SKILL_ZIP = f"ai-study-tutor-v{VERSION}.zip"
@@ -128,7 +128,7 @@ skills:
 
 每次会话开始时必须先加载该 Skill，并完整读取其 `system-prompt.md`（其中的提示词代码块为唯一权威来源），逐条遵守其输出格式、分轮节奏、导航条、篇幅规则与科目模块。不得凭记忆复述规则，不得用本文件的概要替代提示词正文。
 
-该 Skill 同时提供 `SKILL.md`（启动流程与按需加载表）、`usage-guide.md`（使用说明）与 `examples/`（少数示例、两份 HTML/SVG 动画）。按 `SKILL.md` 的渐进加载表按需读取，不要一次全读。
+该 Skill 同时提供 `SKILL.md`（启动流程与按需加载表，硬约束为指向权威源的索引）、`usage-guide.md`（使用说明）、`external-resources.md`（外部资源注册表）、`examples/`（示例与动画模板），以及维护者用的 `references/eval-checklist.md`（回归用例）与 `scripts/validate.py`（结构与口径自检）。按 `SKILL.md` 的渐进加载表按需读取，不要一次全读。
 
 ## 核心能力
 
@@ -176,13 +176,17 @@ README_MD = f"""# 助力学 · 专家包（WorkBuddy 开放平台「专家」入
 │   ├── SKILL.md
 │   ├── system-prompt.md             唯一权威提示词
 │   ├── usage-guide.md
-│   └── examples/                    3 个文件
+│   ├── CHANGELOG.md                 版本记录
+│   ├── external-resources.md        外部资源注册表
+│   ├── examples/                    3 个文件
+│   ├── references/eval-checklist.md  回归用例清单（维护者用）
+│   └── scripts/validate.py          结构与口径自检脚本
 └── README.md
 ```
 
 ## 与技能入口包的关系
 
-`skills/{NAME}/` 下的 7 个文件**逐字节复制**自同版本技能入口上架包
+`skills/{NAME}/` 下的全部文件**逐字节复制**自同版本技能入口上架包
 `{SKILL_ZIP}`，头像复制自 `{AVATAR}`。两者由
 `build_expert.py` 一次构建、同源派生，不存在内容补丁或第二份提示词。
 
@@ -240,6 +244,8 @@ def read_sources() -> dict[str, bytes]:
             "examples/few-shot.md",
             "examples/math-g5-fraction-pie.html",
             "examples/svg-animation-template.html",
+            "scripts/validate.py",
+            "references/eval-checklist.md",
         }
         if set(names) != expected:
             raise SystemExit(f"技能入口包内容已变化，需复核：{sorted(set(names) ^ expected)}")

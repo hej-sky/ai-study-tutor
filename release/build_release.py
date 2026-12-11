@@ -34,7 +34,7 @@ def find_repo() -> Path:
 
 
 REPO = find_repo()
-VERSION = "1.8.1"
+VERSION = "1.9.0"
 SLUG = "ai-study-tutor"
 REPO_URL = "https://gitee.com/hejsky/ai-study-tutor"
 ZIP_NAME = f"{SLUG}-v{VERSION}.zip"
@@ -45,6 +45,8 @@ COPY_AS_IS = [
     "examples/math-g5-fraction-pie.html",
     "examples/svg-animation-template.html",
     "external-resources.md",
+    "scripts/validate.py",
+    "references/eval-checklist.md",
 ]
 
 # 上架包不携带的维护类文件（避免审核困惑 / 死链 / SkillHub 明确禁止 LICENSE）
@@ -84,7 +86,7 @@ TRIGGER_SECTION = """## 试试这样问我（触发场景示例）
 
 PROJECT_SECTION = """## 关于本项目
 
-本 Skill 是开源项目「助力学」的运行包，当前版本 **v{{VERSION}}**，仍处公开实践与验证阶段。完整仓库（首页说明、版本记录、规则核对清单与合规自检）见 https://gitee.com/hejsky/ai-study-tutor ；遇到问题欢迎到仓库提 issue，附上对话截图即可，不用懂代码或 git。
+本 Skill 是开源项目「助力学」的运行包，当前版本 **v{{VERSION}}**，仍处公开实践与验证阶段。本次为**合规化与可验证性升级**：对齐 Agent Skills 开放标准的结构与校验实践，把硬约束改为单一事实源索引，并新增可脚本化校验与回归用例；**教学行为规则本身未改动**。完整仓库（首页说明、版本记录、规则核对清单与合规自检）见 https://gitee.com/hejsky/ai-study-tutor ；遇到问题欢迎到仓库提 issue，附上对话截图即可，不用懂代码或 git。
 """
 
 USAGE_HEADER = """# 助力学 · 使用说明（上架包精简版）
@@ -125,13 +127,16 @@ def build_skill_md() -> str:
     anchor = "## 启动流程（必须按顺序）"
     assert s.count(anchor) == 1
     s = s.replace(anchor, TRIGGER_SECTION + anchor, 1)
-    # 3) 删掉指向维护文件的两行（上架包内不存在）
-    for line in (
-        "| 要检查仓库是否符合 Gitee 上传条件 | 运行 `python check_repo.py` |\n",
-        "| 部署后按固定用例与判定口径核对规则 | `eval-checklist.md` |\n",
-    ):
+    # 3) 把指向仓库维护文件的两行，替换为上架包内随包可用的入口行
+    repo_rows = (
+        ("| 要检查仓库是否符合 Gitee 上传条件 | 运行 `python check_repo.py` |\n", None),
+        ("| 部署后按固定用例与判定口径核对规则 | `eval-checklist.md`（仓库完整版）／`references/eval-checklist.md`（随包可跑精简版 U1–U8） |\n", None),
+        ("| 维护者改完规则需做结构与口径自检 / 重建发布包 | `scripts/validate.py`、`release/build_release.py`、`release/build_expert.py` |\n",
+         "| 维护者改完规则需自检 / 重建发布包 | `references/eval-checklist.md`（回归用例）、`scripts/validate.py`（结构与口径校验） |\n"),
+    )
+    for line, replacement in repo_rows:
         assert s.count(line) == 1, f"未找到表格行: {line[:30]}"
-        s = s.replace(line, "", 1)
+        s = s.replace(line, replacement or "", 1)
     # 4) 仓库说明改为指向线上仓库，去掉本地 README / CHANGELOG 死链
     i = s.find("## 仓库说明")
     assert i > 0

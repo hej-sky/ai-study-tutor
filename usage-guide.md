@@ -33,7 +33,7 @@
 
 适合想自己先看一眼包内容、或者技能库里搜不到的情况。
 
-1. 打开 [Gitee 仓库](https://gitee.com/hejsky/ai-study-tutor) 的 `release/` 目录，下载 `ai-study-tutor-v1.8.1.zip`。
+1. 打开 [Gitee 仓库](https://gitee.com/hejsky/ai-study-tutor) 的 `release/` 目录，下载 `ai-study-tutor-v1.9.0.zip`。
 2. 解压到用户级目录，`SKILL.md` 要落在这一层：
 
 ```text
