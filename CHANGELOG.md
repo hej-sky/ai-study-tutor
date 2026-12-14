@@ -20,6 +20,8 @@
 
 - **两专家头像与展示文案差异化：做成两个可区分的独立产品（承接上一条，未升版本、不发版）**：此前两专家包共用同一张 `avatar-512.png`（橙色灯泡图标）且 description/tags/quickPrompts 几乎逐字相同，并排看像同一产品的两个马甲。本次为两包各配专属头像并差异化专家层——① 新增 `release/avatar-expert-blue-512.png`（深蓝学士帽+灯塔，权威向）与 `release/avatar-expert-orange-512.png`（暖橙大脑+对话+阶梯，亲和向），两脚本 `AVATAR` 分别指向各自头像，技能包仍用原 `avatar-512.png` 未动；② 原专家（`build_expert.py`）专家层改为「权威学科辅导专家」口径：description/displayDescription/tags（严谨学科讲解/教材版本对齐/分层达标训练）/quickPrompts/AGENT 定位/README 定位均改为体系化、教材对齐、严谨规范取向；③ 新专家（`build_expert_zhulixue.py`）改为「AI 学习伙伴」口径：对应字段改为对话式引导/可视化讲解/阶梯式练习取向，quickPrompts 换成启发提示与画图类问法。**只改专家层身份与展示，不动教学行为规则**：两 AGENT_MD 保留「唯一权威规则」声明，内嵌技能逐字节来自技能入口包；展示名与技术标识均未改。校验：两包预检 13 项 PASS、validate 13 项 PASS、ZIP 完整、三张头像 md5 互不相同、规则正文哈希 `ddd664a4a98c76eb66f23698`（52221 字节）不变、技能包逐字节未动、双端同源。
 
+- **两个专家包专家层版本升至 2.0.0（2026-12-14）**：两个专家包在平台上重新提交需递增版本号，故专家层版本由 1.9.0 升至 **2.0.0**；技能包 `ai-study-tutor-v1.9.0.zip` 与规则正文不动。两个专家脚本的 `VERSION` 改为 2.0.0（plugin.json version 与产物文件名随之），另新增 `SKILL_VERSION=1.9.0` 指向内嵌技能来源并让 `SKILL_ZIP` 用它——**专家版本与内嵌技能来源解耦**，避免脚本去找不存在的 `v2.0.0` 技能包。同步更新两脚本 docstring/README 版本口径、三包并存说明、发布清单。产物 `ai-study-tutor-expert-v2.0.0.zip`（260499 B）、`ai-study-tutor-zhulixue-expert-v2.0.0.zip`（369948 B），旧版 1.9.0 专家包保留不覆盖。校验：两包预检 13 项 PASS、plugin.json version=2.0.0、内嵌技能与 v1.9.0 技能包逐字节同源（9 文件全等）、两包内嵌及技能包本体 validate 13/13、ZIP 完整可复现、规则正文哈希 `ddd664a4a98c76eb66f23698` 不变。
+
 **未改动**：规则正文代码块、`external-resources.md` 注册表、`examples/` 全部示例。
 
 ## v1.8.1 · 示例与文档补充（借鉴 edulab-pro 交互设计）（2026-12-03）

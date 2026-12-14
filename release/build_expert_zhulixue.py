@@ -4,8 +4,11 @@
 
 三包并存纪律（后续任何变动都按此规则生成三个包，原有包不被覆盖）：
   1. release/ai-study-tutor-v1.9.0.zip                   技能入口包（原有，不改动、不覆盖）
-  2. release/ai-study-tutor-expert-v1.9.0.zip            专家入口包（原有，不改动、不覆盖）
-  3. release/ai-study-tutor-zhulixue-expert-v1.9.0.zip   ← 本脚本产物（新增、独立）
+  2. release/ai-study-tutor-expert-v2.0.0.zip            专家入口包（原有专家升版，本次重新构建）
+  3. release/ai-study-tutor-zhulixue-expert-v2.0.0.zip   ← 本脚本产物（升版，独立专家）
+
+版本口径：专家层 VERSION = 2.0.0（本次升级，平台重新提交需递增版本号）；
+内嵌技能 SKILL_VERSION = 1.9.0（技能包未改、规则正文哈希不变）。两者刻意解耦。
 
 本包是独立发布的新专家，不替换、不影响原有专家：
   - 专家层标识整体改为 ai-study-tutor-zhulixue（顶层目录 / name / agentName / plugin /
@@ -29,11 +32,12 @@ import zipfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-VERSION = "1.9.0"
+VERSION = "2.0.0"          # 专家层版本（本次升级：平台重新提交需递增版本号）
+SKILL_VERSION = "1.9.0"    # 内嵌技能包版本（技能包未改、规则正文哈希不变）
 NAME_EXPERT = "ai-study-tutor-zhulixue"   # 专家层标识（新）
 NAME_SKILL = "ai-study-tutor"             # 内嵌技能名（不变，保持同源）
 AGENT_NAME = NAME_EXPERT                  # Agent 文件名 = 专家标识
-SKILL_ZIP = f"ai-study-tutor-v{VERSION}.zip"
+SKILL_ZIP = f"ai-study-tutor-v{SKILL_VERSION}.zip"
 AVATAR = "avatar-expert-orange-512.png"
 REPO_URL = "https://gitee.com/hejsky/ai-study-tutor"
 
@@ -174,9 +178,11 @@ README_MD = f"""# 助力学 · 独立专家包（专家层标识 {NAME_EXPERT}�
 
 | # | 包 | 入口 | 专家层标识 | 展示名 |
 |---|---|---|---|---|
-| 1 | `ai-study-tutor-v{VERSION}.zip` | 技能 | —（技能包） | 助力学（AI 学习助教） |
+| 1 | `ai-study-tutor-v{SKILL_VERSION}.zip` | 技能 | —（技能包） | 助力学（AI 学习助教） |
 | 2 | `ai-study-tutor-expert-v{VERSION}.zip` | 专家（原有） | ai-study-tutor | 中小学 AI 学习助教 |
 | 3 | `{NAME_EXPERT}-expert-v{VERSION}.zip` | 专家（新增） | {NAME_EXPERT} | 助力学（AI 学习助教） |
+
+技能包（包1）版本为 {SKILL_VERSION}，未随本次升级；两个专家包版本为 {VERSION}。
 
 ## 包内结构
 

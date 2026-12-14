@@ -12,14 +12,18 @@
     .codebuddy-plugin/plugin.json + agents/ + avatars/ + README.md，是 Agent 角色包。
     两个入口的解析器不同，同一个 ZIP 无法同时满足。
 
+版本口径（重要）：
+    专家层版本 VERSION = 2.0.0（本次升级，平台重新提交需递增版本号）；
+    内嵌技能 SKILL_VERSION = 1.9.0（技能包未改、规则正文哈希不变）。两者刻意解耦。
+
 同源保证（重要）：
-    技能部分直接读取 release/ai-study-tutor-v1.9.0.zip 的全部文件，
-    头像直接读取 release/avatar-512.png，不另存副本、不做内容补丁。
-    因此专家包与技能包永远同版本、同内容，不会出现两份口径分叉。
+    技能部分直接读取 release/ai-study-tutor-v{SKILL_VERSION}.zip 的全部文件，
+    头像直接读取 release/avatar-expert-blue-512.png，不另存副本、不做内容补丁。
+    因此专家包的技能部分与技能入口包逐字节同源、口径不分叉；只是专家层版本独立升级。
 
 产物：
-    release/ai-study-tutor-expert-v1.9.0.zip
-    （--flat 时：release/ai-study-tutor-expert-v1.9.0-flat.zip）
+    release/ai-study-tutor-expert-v2.0.0.zip
+    （--flat 时：release/ai-study-tutor-expert-v2.0.0-flat.zip）
 """
 
 from __future__ import annotations
@@ -33,10 +37,11 @@ import zipfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-VERSION = "1.9.0"
+VERSION = "2.0.0"          # 专家层版本（本次升级：平台重新提交需递增版本号）
+SKILL_VERSION = "1.9.0"    # 内嵌技能包版本（技能包未改、规则正文哈希不变）
 NAME = "ai-study-tutor"
 AGENT_NAME = "ai-study-tutor"
-SKILL_ZIP = f"ai-study-tutor-v{VERSION}.zip"
+SKILL_ZIP = f"ai-study-tutor-v{SKILL_VERSION}.zip"
 AVATAR = "avatar-expert-blue-512.png"
 REPO_URL = "https://gitee.com/hejsky/ai-study-tutor"
 
@@ -197,9 +202,10 @@ README_MD = f"""# 助力学 · 专家包（WorkBuddy 开放平台「专家」入
 
 ## 与技能入口包的关系
 
-`skills/{NAME}/` 下的全部文件**逐字节复制**自同版本技能入口上架包
-`{SKILL_ZIP}`，头像复制自 `{AVATAR}`。两者由
-`build_expert.py` 一次构建、同源派生，不存在内容补丁或第二份提示词。
+`skills/{NAME}/` 下的全部文件**逐字节复制**自技能入口上架包
+`{SKILL_ZIP}`（技能包版本 {SKILL_VERSION}，规则正文一字未改），头像复制自 `{AVATAR}`。
+两者由 `build_expert.py` 一次构建、同源派生，不存在内容补丁或第二份提示词。
+专家层版本为 {VERSION}，与技能包版本独立（本次因平台重新提交而升级专家版本）。
 
 构建方式（在仓库任意位置执行）：
 
@@ -214,7 +220,7 @@ python release/build_expert.py
 | `expertType` | `agent` | 单角色专家，非专家团 |
 | `categoryId` | `15-Education` | 平台 15 类行业分类中的「教育学习」 |
 | `author.email` | 见 `plugin.json` | 取自仓库 git 提交作者邮箱，随包公开 |
-| `version` | {VERSION} | 与技能入口包、仓库版本保持一致 |
+| `version` | {VERSION} | 专家层版本（本次升级）；技能部分版本见上，逐字节同源 |
 
 ## 上传提示
 
