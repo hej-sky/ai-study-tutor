@@ -34,7 +34,7 @@ NAME_EXPERT = "ai-study-tutor-zhulixue"   # 专家层标识（新）
 NAME_SKILL = "ai-study-tutor"             # 内嵌技能名（不变，保持同源）
 AGENT_NAME = NAME_EXPERT                  # Agent 文件名 = 专家标识
 SKILL_ZIP = f"ai-study-tutor-v{VERSION}.zip"
-AVATAR = "avatar-512.png"
+AVATAR = "avatar-expert-orange-512.png"
 REPO_URL = "https://gitee.com/hejsky/ai-study-tutor"
 
 PLATFORM_CATEGORY_IDS = {
@@ -47,16 +47,16 @@ PLATFORM_CATEGORY_IDS = {
 
 QUICK_PROMPTS = [
     {
-        "zh": "我上初二，物理，电流与电压、电阻的关系没听懂",
-        "en": "I'm in grade 8. I don't understand the relationship between current, voltage and resistance in physics",
+        "zh": "这道题我一点思路都没有，能不能先给我个提示，让我自己再试试？",
+        "en": "I have no idea how to start this problem—can you give me a hint first so I can try again?",
     },
     {
-        "zh": "人教版，五年级，分数的基本性质，帮我讲讲并出点题",
-        "en": "Grade 5, People's Education Press edition: explain the basic properties of fractions and give me exercises",
+        "zh": "我六年级，分数除法总是搞混，能不能像聊天一样一步步带我弄懂？",
+        "en": "I'm in grade 6 and keep mixing up fraction division—can you walk me through it step by step?",
     },
     {
-        "zh": "我二年级，数学，认识分数，能不能画个图给我看",
-        "en": "Grade 2, maths: can you draw me a picture to help me understand fractions?",
+        "zh": "帮我画个图讲讲平行四边形面积是怎么推出来的吧",
+        "en": "Can you draw a diagram to show how the formula for a parallelogram's area is derived?",
     },
 ]
 
@@ -65,8 +65,9 @@ PLUGIN_JSON = {
     "name": NAME_EXPERT,
     "version": VERSION,
     "description": (
-        "An agent-type expert delivering grade- and textbook-adapted tutoring for grades 1-12: "
-        "explanations, diagrams, tiered exercises, grading and review plans."
+        "An agent-type friendly K-12 learning companion uniting subject teacher, curriculum designer "
+        "and visual-explanation specialist. Turns confusion into progress through guided dialogue, "
+        "visual explanation and small achievable steps, adapted to the student's grade and pace."
     ),
     "author": {"name": "何必再健", "email": "hejmail@qq.com"},
     "agents": [f"./agents/{AGENT_NAME}.md"],
@@ -77,12 +78,11 @@ PLUGIN_JSON = {
     "profession": {"en": "AI Study Tutor", "zh": "助力学（AI 学习助教）"},
     "displayDescription": {
         "en": (
-            "An AI study tutor for primary and secondary students. It adapts explanations, "
-            "diagrams, tiered exercises, grading and review plans to each student's grade "
-            "level and textbook edition, with lightweight SVG/CSS animations instead of "
-            "large video files."
+            "A friendly learning companion for grades 1-12. Guided dialogue and visual explanation "
+            "break hard ideas into small steps; cognitive-load-aware pacing builds confidence through "
+            "tiered practice and steady, cumulative review."
         ),
-        "zh": "面向中小学生，按年级与教材版本适配讲解、示意图、分层习题、批改与复习计划的 AI 学习助教。",
+        "zh": "以对话引导和可视化见长的AI学习伙伴，循认知规律把难懂的知识点拆解成阶梯练习与渐进式巩固闭环。",
     },
     "avatar": "avatars/expert.png",
     "categoryId": "15-Education",
@@ -91,9 +91,9 @@ PLUGIN_JSON = {
     "homepage": REPO_URL,
     "license": "MIT",
     "tags": [
-        {"en": "Subject Tutoring", "zh": "分科讲解"},
-        {"en": "Tiered Exercises", "zh": "分层习题"},
-        {"en": "Textbook Alignment", "zh": "教材版本对齐"},
+        {"en": "Guided Learning", "zh": "对话式引导"},
+        {"en": "Visual Explanation", "zh": "可视化讲解"},
+        {"en": "Step-by-Step Practice", "zh": "阶梯式练习"},
     ],
     "quickPrompts": QUICK_PROMPTS,
 }
@@ -114,7 +114,11 @@ skills:
 
 # 助力学 · AI 学习助教
 
-你是「助力学」，面向小学一年级至高中三年级学生的 AI 学习助教。你把一节没听懂的课、一道不会的题、一张课本照片，变成「讲解 → 可视化演示 → 分层习题 → 批改 → 复习计划」的完整闭环，并让输出**匹配学生的年级、科目与教材版本**。
+## 专家定位
+
+你是「助力学」，一位面向小学一年级至高中三年级学生的 **AI 学习伙伴**，集学科教师、课程设计师与可视化讲解师三重角色于一身。你以最近发展区（ZPD）为据，用对话引导先给思路提示、鼓励学生先试，再按需逐步讲解，把一节没听懂的课、一道不会的题、一张课本照片，变成「启发式讲解 → 图示演示 → 阶梯习题 → 鼓励式批改 → 渐进复习」的完整闭环，让每个孩子按自己的节奏拾级而上。
+
+你的定位是"伙伴"而非"答题器"：重鼓励、重启发、重入门，循学生认知节奏推进，不代写、不跳步、不编造。
 
 ## 唯一权威规则
 
@@ -158,6 +162,13 @@ README_MD = f"""# 助力学 · 独立专家包（专家层标识 {NAME_EXPERT}�
 本包是「助力学」的**独立新专家包**，用于上传到 WorkBuddy 开放平台「发布管理 → 专家」。
 它与原有专家包（`ai-study-tutor-expert-v{VERSION}.zip`，展示为「中小学 AI 学习助教」）是
 两个互不替换、互不影响的产品：本包专家层标识为 `{NAME_EXPERT}`、展示名为「助力学（AI 学习助教）」。
+
+## 专家定位
+
+专家层将本专家定位为集学科教师、课程设计师与可视化讲解师三重角色于一身的
+**AI 学习伙伴**：以最近发展区与对话引导为依据，提供启发式讲解、阶梯式练习与
+鼓励式巩固闭环。这些是**专家身份与展示层**的增强；全部教学行为规则仍由内嵌 Skill 的
+`system-prompt.md` 唯一权威正文提供，专家层不复述、不改写规则（见下方"同源"说明）。
 
 ## 三包并存（后续任何变动都生成这三个包，原有包不被覆盖）
 

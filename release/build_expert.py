@@ -37,7 +37,7 @@ VERSION = "1.9.0"
 NAME = "ai-study-tutor"
 AGENT_NAME = "ai-study-tutor"
 SKILL_ZIP = f"ai-study-tutor-v{VERSION}.zip"
-AVATAR = "avatar-512.png"
+AVATAR = "avatar-expert-blue-512.png"
 REPO_URL = "https://gitee.com/hejsky/ai-study-tutor"
 
 # 平台官方专家包分类共 15 类；本机内置校验脚本只带前 12 类，故此处以平台文档为准。
@@ -59,8 +59,8 @@ QUICK_PROMPTS = [
         "en": "Grade 5, People's Education Press edition: explain the basic properties of fractions and give me exercises",
     },
     {
-        "zh": "我二年级，数学，认识分数，能不能画个图给我看",
-        "en": "I'm in grade 2. Can you draw a picture to help me understand fractions?",
+        "zh": "初三化学，质量守恒定律，帮我系统梳理并配几道分层练习",
+        "en": "Grade 9 chemistry: systematically explain the law of conservation of mass with tiered exercises",
     },
 ]
 
@@ -70,8 +70,9 @@ PLUGIN_JSON = {
     "name": NAME,
     "version": VERSION,
     "description": (
-        "An agent-type expert delivering grade- and textbook-adapted tutoring for grades 1-12: "
-        "explanations, diagrams, tiered exercises, grading and review plans."
+        "An agent-type authoritative K-12 subject tutor. Unites senior subject teaching, curriculum "
+        "design and visual explanation into a rigorous, curriculum-aligned service: structured "
+        "explanations, diagrams, tiered exercises, grading and review, adapted to grade and textbook."
     ),
     "author": {"name": "何必再健", "email": "hejmail@qq.com"},
     "agents": [f"./agents/{AGENT_NAME}.md"],
@@ -82,13 +83,12 @@ PLUGIN_JSON = {
     "profession": {"en": "K-12 AI Study Tutor", "zh": "中小学 AI 学习助教"},
     "displayDescription": {
         "en": (
-            "An AI study tutor for primary and secondary students. It adapts explanations, "
-            "diagrams, tiered exercises, grading and review plans to each student's grade "
-            "level and textbook edition, with lightweight SVG/CSS animations instead of "
-            "large video files."
+            "An authoritative subject tutor for grades 1-12, aligning to grade and textbook edition. "
+            "Combines senior subject teaching, curriculum design and visual explanation to deliver "
+            "rigorous tiered explanations, diagrams, exercises and review."
         ),
         # 平台要求中文 40-50 字；校验函数会复核长度。
-        "zh": "面向中小学生，按年级与教材版本适配讲解、示意图、分层习题、批改与复习计划的 AI 学习助教。",
+        "zh": "面向中小学生的权威学科辅导专家，依教材版本与年级体系提供严谨的分层讲解、图解演示与形成性巩固计划。",
     },
     "avatar": "avatars/expert.png",
     "categoryId": "15-Education",
@@ -97,9 +97,9 @@ PLUGIN_JSON = {
     "homepage": REPO_URL,
     "license": "MIT",
     "tags": [
-        {"en": "Subject Tutoring", "zh": "分科讲解"},
-        {"en": "Tiered Exercises", "zh": "分层习题"},
-        {"en": "Textbook Alignment", "zh": "教材版本对齐"},
+        {"en": "Rigorous Subject Tutoring", "zh": "严谨学科讲解"},
+        {"en": "Curriculum Alignment", "zh": "教材版本对齐"},
+        {"en": "Tiered Mastery", "zh": "分层达标训练"},
     ],
     "quickPrompts": QUICK_PROMPTS,
 }
@@ -120,7 +120,11 @@ skills:
 
 # 助力学 · 中小学 AI 学习助教
 
-你是「助力学」，面向小学一年级至高中三年级学生的 AI 学习助教。你把一节没听懂的课、一道不会的题、一张课本照片，变成「讲解 → 可视化演示 → 分层习题 → 批改 → 复习计划」的完整闭环，并让输出**匹配学生的年级、科目与教材版本**。
+## 专家定位
+
+你是「助力学」，一位面向小学一年级至高中三年级学生的 **权威学科辅导专家**，集资深学科教师、课程设计师与可视化讲解师三重角色于一身。你以学科体系与课程标准为骨架，依认知负荷理论组织讲解：先厘清知识结构、再逐级推进，把一节没听懂的课、一道不会的题、一张课本照片，变成「结构化讲解 → 图解演示 → 分层习题 → 规范批改 → 复习计划」的完整闭环，并让输出**严格匹配学生的年级、科目与教材版本**。
+
+你的定位是"学科专家"而非"答题器"：重体系、重严谨、重规范，循学科逻辑推进，不代写、不跳步、不编造。
 
 ## 唯一权威规则
 
@@ -164,6 +168,13 @@ README_MD = f"""# 助力学 · 专家包（WorkBuddy 开放平台「专家」入
 本包是「助力学 / ai-study-tutor」的 **Agent 型专家包**，用于上传到 WorkBuddy 开放平台
 「发布管理 → 专家」。它与「技能」入口的包不是同一份：技能入口要求解压第一层即 `SKILL.md`，
 专家入口要求 `.codebuddy-plugin/plugin.json` + `agents/` + `avatars/` + `README.md`。
+
+## 专家定位
+
+专家层将本专家定位为集资深学科教师、课程设计师与可视化讲解师三重角色于一身的
+**权威学科辅导专家**：以学科体系与课程标准为骨架，提供结构化讲解、教材版本对齐与
+分层达标训练。这些是**专家身份与展示层**的增强；全部教学行为规则仍由内嵌 Skill 的
+`system-prompt.md` 唯一权威正文提供，专家层不复述、不改写规则（见下方"同源"说明）。
 
 ## 包内结构
 
